@@ -1,0 +1,19 @@
+1   SUM     START   0000        ; Program start at address 0000
+2           LDX     #0          ; Initialize index register X to 0
+3           LDA     #0          ; Load 0 into accumulator A
+4           +LDB    #TABLE2     ; Load address of TABLE2 into base register B (Format 4)
+5           BASE    TABLE2      ; Set base register for addressing
+6   LOOP    ADD     TABLE,X     ; Add value from TABLE indexed by X to A
+7           ADD     TABLE2,X    ; Add value from TABLE2 indexed by X to A
+8           TIX     COUNT       ; Increment X and compare with COUNT
+9           JLT     LOOP        ; If X < COUNT, jump to LOOP
+10          +STA    TOTAL       ; Store accumulator A into TOTAL (Format 4)
+11          RSUB                ; Return from subroutine
+12  COUNT   RESW    1           ; Reserve one word for COUNT
+13  TABLE   RESW    2000        ; Reserve 2000 words for TABLE
+14  TABLE2  RESW    2000        ; Reserve 2000 words for TABLE2
+15  TOTAL   RESW    1           ; Reserve one word for TOTAL
+16          CSUB    B,DELTA,N   ; Format 6: register B, address DELTA, flag N=01
+17  DELTA   WORD    100
+
+18          END     SUM         ; End of program

@@ -1,0 +1,36 @@
+0000 SUM   START     0000       
+
+0000       LDX       #0          050000
+
+0003       LDA       #0          010000
+
+0006       +LDB      #TABLE2     69101790
+
+           BASE      TABLE2     
+
+000A LOOP  ADD       TABLE,X     1BA013
+
+000D       ADD       TABLE2,X    1BC000
+
+0010       TIX       COUNT       2F200A
+
+0013       JLT       LOOP        3B2FF4
+
+0016       +STA      TOTAL       0F102F00
+
+001A       RSUB                  4F0000
+
+001D COUNT RESW      1           
+
+0020 TABLE RESW      2000        
+
+1790 TABLE2RESW      2000        
+
+2F00 TOTAL RESW      1           
+
+2F03       CSUB      B,DELTA,N   8F4-1790
+
+2F07 DELTA WORD      100         000064
+
+2F0A       END       SUM        
+
